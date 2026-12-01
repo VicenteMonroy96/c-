@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>C++ Lab | Programación en C++</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tipografías Inter y JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Ajustes de compatibilidad para iOS, Android y animaciones suaves */
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      overflow-x: hidden;
+      padding-bottom: env(safe-area-inset-bottom);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button,
+    [role="button"] {
+      touch-action: manipulation;
+    }
+
+    .code-scroll {
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .code-scroll::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .code-scroll::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+
+    .code-scroll::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .animate-fadeSlideIn {
+      animation: fadeSlideIn 0.28s ease-out forwards;
+    }
+
+    .animate-popIn {
+      animation: popIn 0.22s ease-out forwards;
+    }
+
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- =======================================================
+       BARRA SUPERIOR DE NAVEGACIÓN (STICKY)
+       ======================================================= -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Identidad del recurso -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-600 text-white font-mono font-bold text-base flex items-center justify-center shadow-sm shrink-0">
+              C++
+            </div>
+            <div class="min-w-0">
+              <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight truncate">C++ Lab</h1>
+              <p class="text-xs text-slate-500 font-medium truncate">Introducción a la programación en C++</p>
+            </div>
+          </div>
+
+          <!-- Indicador de etapa en móvil -->
+          <span id="mobile-step-badge" class="md:hidden text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 shrink-0">
+            Paso 1 de 3
+          </span>
+        </div>
+
+        <!-- Navegación por pestañas -->
+        <nav aria-label="Etapas del curso" class="grid grid-cols-3 gap-1.5 sm:gap-2 bg-slate-100 p-1.5 rounded-2xl">
+          <button
+            type="button"
+            data-tab="1"
+            onclick="switchSection(1)"
+            class="tab-btn flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer min-w-0"
+          >
+            <span class="tab-num w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold shrink-0">1</span>
+            <span class="truncate">Fundamentos</span>
+          </button>
+
+          <button
+            type="button"
+            data-tab="2"
+            onclick="switchSection(2)"
+            class="tab-btn flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer min-w-0"
+          >
+            <span class="tab-num w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold shrink-0">2</span>
+            <span class="truncate">Estructura</span>
+          </button>
+
+          <button
+            type="button"
+            data-tab="3"
+            onclick="switchSection(3)"
+            class="tab-btn flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer min-w-0"
+          >
+            <span class="tab-num w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold shrink-0">3</span>
+            <span class="truncate">Práctica</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================
+       CONTENIDO PRINCIPAL (SPA)
+       ======================================================= -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- =======================================================
+         SECCIÓN 1: ¿QUÉ ES C++ Y POR QUÉ ES TAN IMPORTANTE?
+         ======================================================= -->
+    <section id="section-1" class="app-section animate-fadeSlideIn space-y-8">
+
+      <!-- Banner introductorio + Glosario interactivo -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-5 sm:p-8 shadow-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8 space-y-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-cyan-300 text-xs font-bold uppercase tracking-wide">
+              Etapa 1 · Fundamentos
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              ¿Qué es <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-300">C++</span> y por qué es tan importante?
+            </h2>
+            <p class="text-slate-200 text-sm sm:text-base leading-relaxed max-w-2xl">
+              <strong class="text-white">C++</strong> es un lenguaje de programación de alto rendimiento que permite dar
+              <strong class="text-cyan-300">instrucciones precisas</strong> a una computadora. Se utiliza para desarrollar programas,
+              videojuegos y aplicaciones <strong class="text-white">muy rápidas</strong> que aprovechan al máximo el procesador y la memoria del equipo.
+            </p>
+          </div>
+
+          <!-- Glosario de conceptos clave -->
+          <div class="lg:col-span-4 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 space-y-3">
+            <p class="text-xs font-bold uppercase tracking-wider text-cyan-300">Conceptos clave</p>
+            <div class="flex flex-wrap gap-2" id="glossary-buttons">
+              <!-- Generado dinámicamente por JS -->
+            </div>
+            <div id="glossary-box" class="bg-slate-950/60 border border-white/10 rounded-xl p-3 text-xs sm:text-sm text-slate-200 leading-relaxed min-h-[78px]">
+              Selecciona un término para consultar su definición.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aplicaciones reales creadas con C++ -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Aplicaciones reales desarrolladas en C++</h3>
+            <p class="text-sm text-slate-600">Selecciona cada tarjeta para conocer cómo estos programas utilizan C++.</p>
+          </div>
+          <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-100 px-3 py-1 rounded-full self-start sm:self-auto">
+            5 ejemplos reales
+          </span>
+        </div>
+
+        <div id="apps-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+          <!-- Tarjetas generadas por JS -->
+        </div>
+
+        <!-- Panel de detalle de la aplicación seleccionada -->
+        <div id="app-detail-panel" class="rounded-2xl bg-white border border-slate-200 shadow-sm p-5 sm:p-6 transition-all">
+          <!-- Contenido dinámico -->
+        </div>
+      </div>
+
+      <!-- Características principales de C++ -->
+      <div class="space-y-4">
+        <div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Características principales de C++</h3>
+          <p class="text-sm text-slate-600">Consulta cada apartado para entender por qué sigue siendo uno de los lenguajes más utilizados en la industria.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+          <div id="features-tabs" class="grid grid-cols-2 lg:grid-cols-4 bg-slate-100/80 border-b border-slate-200">
+            <!-- Pestañas generadas por JS -->
+          </div>
+          <div id="features-content" class="p-5 sm:p-7">
+            <!-- Contenido de la característica seleccionada -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Botón siguiente -->
+      <div class="flex justify-end pt-2">
+        <button
+          type="button"
+          onclick="switchSection(2)"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-md shadow-indigo-200 transition-all cursor-pointer"
+        >
+          <span>Siguiente: Estructura de un código</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECCIÓN 2: ANATOMÍA DE UN CÓDIGO EN C++
+         ======================================================= -->
+    <section id="section-2" class="app-section hidden animate-fadeSlideIn space-y-6 sm:space-y-8">
+
+      <!-- Encabezado y botón de Regla de Oro -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wide">
+            Etapa 2 · Exploración guiada
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Anatomía de un código en C++</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-2xl">
+            Selecciona cada una de las 6 líneas para ver su función exacta. Presta atención a la <strong class="text-slate-900">Regla de Oro</strong>.
+          </p>
+        </div>
+
+        <button
+          id="toggle-golden-btn"
+          type="button"
+          onclick="toggleGoldenRule()"
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-bold text-xs sm:text-sm transition-all cursor-pointer self-start md:self-auto"
+        >
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+          <span id="toggle-golden-label">Regla de Oro: Activada</span>
+        </button>
+      </div>
+
+      <!-- Tarjetas explicativas de la Regla de Oro -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="flex items-start gap-3 p-4 rounded-2xl bg-sky-50 border border-sky-200">
+          <div class="px-2.5 h-9 rounded-xl bg-sky-600 text-white font-bold flex items-center justify-center shrink-0 text-xs">
+            1, 2, 3, 5, 6
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold text-sky-950">Plantilla base (Casi nunca cambia)</h3>
+            <p class="text-xs sm:text-sm text-sky-900 mt-0.5 leading-relaxed">
+              Las líneas <strong>1, 2, 3, 5 y 6</strong> forman la estructura fija que prepara el programa y lo cierra correctamente en ejercicios básicos.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 shadow-sm">
+          <div class="px-2.5 h-9 rounded-xl bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center shrink-0 text-xs">
+            Línea 4
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold text-amber-950">Cuerpo del programa (Parte modificable)</h3>
+            <p class="text-xs sm:text-sm text-amber-900 mt-0.5 leading-relaxed">
+              La <strong>línea 4</strong> es la parte que <strong>sí modificas</strong> según lo que necesites que haga tu programa: mostrar mensajes, realizar cálculos o solicitar datos.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ventana del editor + Panel inspector y consola -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Ventana de editor de código -->
+        <div class="lg:col-span-7 min-w-0 rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden">
+          <!-- Barra superior estilo ventana -->
+          <div class="flex items-center justify-between px-4 py-3 bg-slate-800/90 border-b border-slate-700">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+              <span class="ml-3 px-2.5 py-0.5 rounded-md bg-slate-900 text-slate-300 font-mono text-xs border border-slate-700">
+                hola_mundo.cpp
+              </span>
+            </div>
+            <span class="text-[11px] font-mono text-slate-400 hidden sm:inline">C++ · UTF-8</span>
+          </div>
+
+          <!-- Código con números de línea alineados -->
+          <div class="p-3 sm:p-5 overflow-x-auto code-scroll">
+            <div id="code-editor-lines" class="font-mono text-xs sm:text-sm md:text-[15px] min-w-[300px] space-y-1">
+              <!-- Las 6 líneas exactas se renderizan desde JS -->
+            </div>
+          </div>
+
+          <!-- Pie del editor -->
+          <div class="px-4 py-2.5 bg-slate-950/80 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm bg-sky-500/80"></span>
+                Plantilla base (1, 2, 3, 5, 6)
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>
+                Cuerpo modificable (4)
+              </span>
+            </div>
+            <span class="text-slate-500">Selecciona una línea</span>
+          </div>
+        </div>
+
+        <!-- Panel derecho: Explicación de línea + Simulador de Línea 4 -->
+        <div class="lg:col-span-5 min-w-0 space-y-4">
+          <div id="line-inspector" class="rounded-2xl bg-white border border-slate-200 shadow-sm p-5 sm:p-6 transition-all">
+            <!-- Explicación de la línea activa -->
+          </div>
+
+          <!-- Simulador para editar la Línea 4 -->
+          <div class="rounded-2xl bg-slate-900 text-white border border-slate-700 p-5 space-y-4 shadow-lg">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <h3 class="text-sm font-bold text-white">Prueba modificar la Línea 4</h3>
+              </div>
+              <span class="text-[11px] font-mono text-amber-300 bg-amber-400/10 px-2 py-0.5 rounded-md border border-amber-400/20">
+                Simulador
+              </span>
+            </div>
+
+            <div class="space-y-2">
+              <label for="custom-message-input" class="block text-xs text-slate-300">
+                Escribe el mensaje que deseas mostrar en consola:
+              </label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input
+                  id="custom-message-input"
+                  type="text"
+                  maxlength="48"
+                  value="¡Hola, Mundo!"
+                  placeholder="Ej. Bienvenido a C++"
+                  class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-white text-base sm:text-sm font-mono focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400"
+                />
+                <button
+                  type="button"
+                  onclick="runSimulatedConsole()"
+                  class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-extrabold text-xs sm:text-sm transition-all cursor-pointer shrink-0"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+                  </svg>
+                  <span>Compilar y ejecutar</span>
+                </button>
+              </div>
+
+              <!-- Ejemplos rápidos -->
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <button type="button" onclick="applyQuickPreset('¡Hola, Mundo!')" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer">
+                  ¡Hola, Mundo!
+                </button>
+                <button type="button" onclick="applyQuickPreset('Programando en C++')" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer">
+                  Programando en C++
+                </button>
+                <button type="button" onclick="applyQuickPreset('Práctica EPO 27')" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer">
+                  Práctica EPO 27
+                </button>
+              </div>
+            </div>
+
+            <!-- Mini consola simulada -->
+            <div class="rounded-xl bg-slate-950 border border-slate-800 p-3.5 font-mono text-xs sm:text-sm space-y-1.5 overflow-x-auto code-scroll">
+              <div class="flex items-center justify-between text-[11px] text-slate-500 border-b border-slate-800 pb-1.5">
+                <span>Consola de salida</span>
+                <span id="console-status" class="text-emerald-400">Listo</span>
+              </div>
+              <div class="text-slate-400">$ g++ hola_mundo.cpp -o programa &amp;&amp; ./programa</div>
+              <div id="console-output" class="text-emerald-400 font-bold text-sm sm:text-base break-words">¡Hola, Mundo!</div>
+              <div class="text-[11px] text-slate-500">Proceso terminado con código 0.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navegación inferior -->
+      <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between pt-2 gap-3">
+        <button
+          type="button"
+          onclick="switchSection(1)"
+          class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-sm transition-all cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
+          </svg>
+          <span>Anterior</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="switchSection(3)"
+          class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-md shadow-indigo-200 transition-all cursor-pointer"
+        >
+          <span>Siguiente: Ejercicio práctico</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECCIÓN 3: EJERCICIO PRÁCTICO — ORDENA EL CÓDIGO
+         ======================================================= -->
+    <section id="section-3" class="app-section hidden animate-fadeSlideIn space-y-6 sm:space-y-8">
+
+      <!-- Encabezado del ejercicio -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wide">
+            Etapa 3 · Ejercicio práctico
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Ordena el código en C++</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-2xl">
+            Las 6 líneas del programa están desordenadas. Selecciona cada bloque en el orden correcto (del <strong>1 al 6</strong>) para completar el código.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onclick="initChallenge()"
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm shadow-sm transition-all cursor-pointer self-start sm:self-auto"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Reiniciar ejercicio</span>
+        </button>
+      </div>
+
+      <!-- Progreso y retroalimentación inmediata -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-bold">
+          <span class="text-slate-700">Progreso del programa</span>
+          <span id="challenge-progress-text" class="text-indigo-600">0 / 6 líneas acomodadas</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden">
+          <div id="challenge-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <div id="challenge-feedback" class="rounded-xl p-3.5 text-xs sm:text-sm font-medium bg-indigo-50 border border-indigo-200 text-indigo-900">
+          <strong>Línea 1:</strong> Selecciona del panel de bloques la línea que debe ir al inicio del programa.
+        </div>
+      </div>
+
+      <!-- Tablero del ejercicio -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Editor destino (Líneas 1 a 6) -->
+        <div class="lg:col-span-7 min-w-0 rounded-2xl bg-slate-900 border border-slate-700 shadow-xl overflow-hidden">
+          <div class="flex items-center justify-between px-4 py-3 bg-slate-800 border-b border-slate-700">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+              <span class="ml-2 font-mono text-xs text-slate-300">mi_primer_codigo.cpp</span>
+            </div>
+            <span id="slot-target-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+              Buscando línea 1
+            </span>
+          </div>
+
+          <div id="challenge-slots" class="p-4 sm:p-5 space-y-2 font-mono text-xs sm:text-sm overflow-x-auto code-scroll">
+            <!-- 6 espacios generados por JS -->
+          </div>
+        </div>
+
+        <!-- Panel de bloques desordenados -->
+        <div class="lg:col-span-5 min-w-0 space-y-3">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-slate-900">Bloques disponibles</h3>
+              <span class="text-xs text-slate-500">Selecciona en orden</span>
+            </div>
+
+            <div id="challenge-pool" class="space-y-2.5">
+              <!-- Botones generados por JS -->
+            </div>
+          </div>
+
+          <!-- Panel de finalización -->
+          <div id="challenge-victory" class="hidden rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white p-5 sm:p-6 shadow-xl space-y-4 animate-popIn">
+            <div class="flex items-start gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-extrabold">Ejercicio completado</h3>
+                <p class="text-xs sm:text-sm text-emerald-50 mt-0.5">
+                  Ordenaste correctamente tu primer programa en C++ sin errores de sintaxis. Resultado en consola:
+                </p>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-slate-950/90 border border-white/15 p-3.5 font-mono text-xs sm:text-sm space-y-1 overflow-x-auto">
+              <div class="text-slate-400">$ g++ mi_primer_codigo.cpp -o programa</div>
+              <div class="text-slate-400">$ ./programa</div>
+              <div class="text-emerald-400 font-bold text-sm sm:text-base">¡Hola, Mundo!</div>
+              <div class="text-slate-500 text-[11px]">Compilación y ejecución exitosas (código 0).</div>
+            </div>
+
+            <button
+              type="button"
+              onclick="initChallenge()"
+              class="w-full py-3 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 font-extrabold text-sm shadow-sm transition-all cursor-pointer"
+            >
+              Intentar de nuevo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navegación inferior -->
+      <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between pt-2 gap-3">
+        <button
+          type="button"
+          onclick="switchSection(2)"
+          class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-sm transition-all cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
+          </svg>
+          <span>Repasar estructura</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="switchSection(1)"
+          class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-all cursor-pointer"
+        >
+          <span>Volver al inicio</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de página con créditos de autoría -->
+  <footer class="border-t border-slate-200 bg-white py-5 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 text-center sm:text-left">
+      <p><strong class="text-slate-800">C++ Lab</strong> · Recurso educativo de introducción a la programación</p>
+      <p>Creado por <strong class="text-slate-800">Vicente Monroy</strong> · <span class="font-semibold text-indigo-700">EPO 27</span></p>
+    </div>
+  </footer>
+
+  <!-- =======================================================
+       LÓGICA JAVASCRIPT DE LA APLICACIÓN
+       ======================================================= -->
+  <script>
+    // -------------------------------------------------------
+    // 1. DATOS EDUCATIVOS
+    // -------------------------------------------------------
+
+    const GLOSSARY_TERMS = [
+      {
+        term: 'Compilar',
+        definition: 'Es el proceso de traducir el código que escribimos en C++ al lenguaje binario (ceros y unos) que la computadora puede ejecutar.'
+      },
+      {
+        term: 'Librería',
+        definition: 'Es un conjunto de funciones ya creadas que incluimos en nuestro programa para usar herramientas listas, como mostrar texto en pantalla.'
+      },
+      {
+        term: 'Sintaxis',
+        definition: 'Son las reglas de escritura del lenguaje de programación: uso correcto de llaves, comillas, paréntesis y punto y coma.'
+      },
+      {
+        term: 'Instrucción',
+        definition: 'Es una orden específica que le damos a la computadora dentro del programa, por ejemplo imprimir un mensaje o hacer una suma.'
+      }
+    ];
+
+    const FAMOUS_APPS = [
+      {
+        id: 'unreal',
+        name: 'Fortnite / Unreal Engine',
+        category: 'Motor de videojuegos',
+        color: 'from-violet-600 to-indigo-600',
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+        fact: 'Unreal Engine, el motor gráfico con el que funciona Fortnite y decenas de videojuegos de última generación, está programado en C++ para calcular gráficos 3D, física e iluminación en milisegundos.'
+      },
+      {
+        id: 'minecraft',
+        name: 'Minecraft Bedrock',
+        category: 'Videojuego multiplataforma',
+        color: 'from-emerald-600 to-teal-600',
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>`,
+        fact: 'La edición Bedrock de Minecraft fue reescrita en C++ para lograr mayor fluidez y permitir que jugadores en celular, consola y computadora compartan partida en el mismo mundo.'
+      },
+      {
+        id: 'chrome',
+        name: 'Google Chrome',
+        category: 'Navegador web',
+        color: 'from-sky-600 to-blue-600',
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path stroke-linecap="round" d="M12 8.5h8.2M9 13.8L4.8 6.6M15 13.8l-4.2 7.2"/></svg>`,
+        fact: 'El núcleo de Google Chrome y su motor de JavaScript (V8) están construidos en C++ para cargar páginas complejas, reproducir video y manejar múltiples pestañas con rapidez.'
+      },
+      {
+        id: 'windows',
+        name: 'Microsoft Windows',
+        category: 'Sistema operativo',
+        color: 'from-blue-700 to-indigo-700',
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5.5L11 4.5V11.5H4V5.5zM13 4.2L20 3.2V11.5H13V4.2zM4 13H11V19.5L4 18.5V13zM13 13H20V20.8L13 19.8V13z"/></svg>`,
+        fact: 'Gran parte de la interfaz, los controladores y los servicios internos de Windows utilizan C y C++ porque requieren comunicación directa y eficiente con el hardware del equipo.'
+      },
+      {
+        id: 'spotify',
+        name: 'Spotify',
+        category: 'Aplicación de audio',
+        color: 'from-green-600 to-emerald-600',
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
+        fact: 'Spotify emplea C++ en sus módulos de procesamiento y reproducción de audio para decodificar música en tiempo real con un consumo reducido de batería y memoria.'
+      }
+    ];
+
+    const CPP_FEATURES = [
+      {
+        id: 'speed',
+        title: 'Alta velocidad',
+        icon: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>`,
+        headline: 'Ejecución de alto rendimiento',
+        description: 'Como el código se compila directamente al lenguaje máquina que entiende la computadora, los programas en C++ se ejecutan con gran rapidez.',
+        example: 'Ejemplo cotidiano: En videojuegos competitivos que requieren respuestas inmediatas y gráficos fluidos, C++ permite mantener un alto rendimiento sin retrasos.'
+      },
+      {
+        id: 'hardware',
+        title: 'Control del hardware',
+        icon: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>`,
+        headline: 'Gestión directa de memoria y procesador',
+        description: 'Permite administrar con precisión la memoria RAM y el procesador, lo cual resulta fundamental en sistemas donde cada recurso cuenta.',
+        example: 'Ejemplo cotidiano: Proyectos de robótica, drones, sistemas automotrices y consolas de videojuegos aprovechan este nivel de control.'
+      },
+      {
+        id: 'multiplatform',
+        title: 'Multiplataforma',
+        icon: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>`,
+        headline: 'Compatible con distintos sistemas',
+        description: 'Un programa desarrollado en C++ puede compilarse para funcionar en Windows, macOS, Linux, consolas y dispositivos móviles.',
+        example: 'Ejemplo cotidiano: Aplicaciones como Minecraft Bedrock funcionan en teléfonos Android, iOS, computadoras y consolas partiendo de una base común.'
+      },
+      {
+        id: 'games',
+        title: 'Juegos y sistemas',
+        icon: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>`,
+        headline: 'Estándar en la industria tecnológica',
+        description: 'Es uno de los lenguajes más utilizados en motores gráficos, simuladores científicos, inteligencia artificial y sistemas operativos.',
+        example: 'Ejemplo cotidiano: Desde editores de video profesionales hasta navegadores web y entornos 3D, gran parte del software exigente utiliza C++.'
+      }
+    ];
+
+    // Las 6 líneas exactas del programa C++
+    const CODE_LINES = [
+      {
+        lineNum: 1,
+        code: '#include <iostream>',
+        role: 'template',
+        shortTitle: 'Incluir librería de entrada y salida',
+        explanation: 'Incluye la librería <iostream> ("input/output stream"). Sin ella, C++ no dispone de las herramientas para mostrar texto en pantalla ni leer datos del teclado.',
+        shortReminder: 'Incluye la librería <iostream> para poder usar cout y mostrar texto.',
+        hint: 'Recuerda que antes de iniciar la función principal necesitamos incluir la librería de entrada y salida (<iostream>).'
+      },
+      {
+        lineNum: 2,
+        code: 'using namespace std;',
+        role: 'template',
+        shortTitle: 'Activar el espacio de nombres estándar',
+        explanation: 'Permite escribir directamente instrucciones como "cout" y "endl" sin necesidad de anteponer "std::" en cada línea.',
+        shortReminder: 'Activa el espacio estándar (std) para escribir comandos de forma más breve.',
+        hint: 'Justo después de incluir la librería, se declara "using namespace std;" para no repetir std:: en el código.'
+      },
+      {
+        lineNum: 3,
+        code: 'int main() {',
+        role: 'template',
+        shortTitle: 'Inicio de la función principal',
+        explanation: 'Es el punto de inicio de todo programa en C++. La computadora busca "main()" para comenzar la ejecución, y la llave "{" abre el bloque de instrucciones.',
+        shortReminder: 'Marca el punto de inicio del programa y abre el bloque con la llave {.',
+        hint: 'A continuación debe declararse la función principal "int main() {" para indicar dónde comienza el programa.'
+      },
+      {
+        lineNum: 4,
+        code: '    cout << "¡Hola, Mundo!" << endl;',
+        role: 'body',
+        shortTitle: 'Instrucción principal (parte modificable)',
+        explanation: '"cout" (console out) muestra en pantalla el texto que está entre comillas. Los operadores "<<" envían el texto a la consola y "endl" inserta un salto de línea. Termina siempre con punto y coma ";".',
+        shortReminder: 'Es el cuerpo del programa: muestra el mensaje en pantalla mediante cout.',
+        hint: 'Dentro de main() va el cuerpo del programa: la instrucción con "cout" que imprime el mensaje en pantalla.'
+      },
+      {
+        lineNum: 5,
+        code: '    return 0;',
+        role: 'template',
+        shortTitle: 'Confirmación de cierre correcto',
+        explanation: 'Informa al sistema operativo que el programa concluyó correctamente y sin errores antes de cerrarse.',
+        shortReminder: 'Indica al sistema que el programa finalizó sin errores.',
+        hint: 'Antes de cerrar la llave final, el programa debe indicar que terminó correctamente usando "return 0;".'
+      },
+      {
+        lineNum: 6,
+        code: '}',
+        role: 'template',
+        shortTitle: 'Cierre de la función principal',
+        explanation: 'Cierra la llave abierta en la línea 3. En C++, toda llave de apertura "{" debe tener su correspondiente llave de cierre "}".',
+        shortReminder: 'Cierra el bloque de la función main() abierto en la línea 3.',
+        hint: 'Para finalizar el programa solo falta cerrar la llave "}" correspondiente a int main().'
+      }
+    ];
+
+    // -------------------------------------------------------
+    // 2. ESTADO GLOBAL DE LA APLICACIÓN
+    // -------------------------------------------------------
+    let currentSection = 1;
+    let activeGlossaryIndex = 0;
+    let activeAppId = FAMOUS_APPS[0].id;
+    let activeFeatureId = CPP_FEATURES[0].id;
+
+    let selectedLineNum = 4;
+    let goldenRuleHighlight = true;
+    let customConsoleMessage = '¡Hola, Mundo!';
+
+    let challengeShuffled = [];
+    let challengePlaced = [];
+    let challengeNextLine = 1;
+
+    // -------------------------------------------------------
+    // 3. UTILIDADES
+    // -------------------------------------------------------
+    function escapeHtml(text) {
+      const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      };
+      return String(text).replace(/[&<>"']/g, (m) => map[m]);
+    }
+
+    // -------------------------------------------------------
+    // 4. NAVEGACIÓN ENTRE SECCIONES
+    // -------------------------------------------------------
+    function switchSection(stepNumber) {
+      currentSection = stepNumber;
+
+      document.querySelectorAll('.app-section').forEach((sec) => {
+        sec.classList.add('hidden');
+      });
+
+      const target = document.getElementById(`section-${stepNumber}`);
+      if (target) {
+        target.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const tabNum = Number(btn.dataset.tab);
+        const numBadge = btn.querySelector('.tab-num');
+        const isActive = tabNum === stepNumber;
+
+        if (isActive) {
+          btn.className = 'tab-btn flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer min-w-0 bg-white text-indigo-700 shadow-sm ring-1 ring-slate-200';
+          numBadge.className = 'tab-num w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold shrink-0 bg-indigo-600 text-white';
+        } else {
+          btn.className = 'tab-btn flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer min-w-0 text-slate-600 hover:text-slate-900 hover:bg-white/60';
+          numBadge.className = 'tab-num w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold shrink-0 bg-slate-200 text-slate-600';
+        }
+      });
+
+      const mobileBadge = document.getElementById('mobile-step-badge');
+      if (mobileBadge) {
+        mobileBadge.textContent = `Paso ${stepNumber} de 3`;
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // -------------------------------------------------------
+    // 5. SECCIÓN 1: GLOSARIO, APLICACIONES Y CARACTERÍSTICAS
+    // -------------------------------------------------------
+    function renderGlossary() {
+      const btnContainer = document.getElementById('glossary-buttons');
+      const box = document.getElementById('glossary-box');
+
+      btnContainer.innerHTML = GLOSSARY_TERMS.map((item, idx) => {
+        const isActive = idx === activeGlossaryIndex;
+        return `
+          <button
+            type="button"
+            onclick="selectGlossary(${idx})"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              isActive
+                ? 'bg-cyan-400 text-slate-950 shadow-sm'
+                : 'bg-white/10 text-slate-200 hover:bg-white/20 border border-white/10'
+            }"
+          >
+            ${item.term}
+          </button>
+        `;
+      }).join('');
+
+      const activeItem = GLOSSARY_TERMS[activeGlossaryIndex];
+      box.innerHTML = `<strong class="text-cyan-300">${activeItem.term}:</strong> ${activeItem.definition}`;
+    }
+
+    function selectGlossary(index) {
+      activeGlossaryIndex = index;
+      renderGlossary();
+    }
+
+    function renderFamousApps() {
+      const grid = document.getElementById('apps-grid');
+      const detailPanel = document.getElementById('app-detail-panel');
+
+      grid.innerHTML = FAMOUS_APPS.map((app) => {
+        const isActive = app.id === activeAppId;
+        return `
+          <button
+            type="button"
+            onclick="selectApp('${app.id}')"
+            class="text-left p-4 rounded-2xl border transition-all duration-200 cursor-pointer flex sm:flex-col items-center sm:items-start gap-3 ${
+              isActive
+                ? 'bg-white border-indigo-500 ring-2 ring-indigo-200 shadow-md'
+                : 'bg-white border-slate-200 hover:border-indigo-300 hover:shadow-sm'
+            }"
+          >
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${app.color} text-white flex items-center justify-center shrink-0 shadow-sm">
+              ${app.icon}
+            </div>
+            <div class="min-w-0">
+              <div class="font-bold text-sm text-slate-900 leading-snug">${app.name}</div>
+              <div class="text-xs text-slate-500 mt-0.5">${app.category}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const selected = FAMOUS_APPS.find((a) => a.id === activeAppId) || FAMOUS_APPS[0];
+      detailPanel.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${selected.color} text-white flex items-center justify-center shrink-0 shadow-sm">
+            ${selected.icon}
+          </div>
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h4 class="text-base sm:text-lg font-extrabold text-slate-900">${selected.name}</h4>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">${selected.category}</span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">${selected.fact}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectApp(id) {
+      activeAppId = id;
+      renderFamousApps();
+    }
+
+    function renderFeatures() {
+      const tabsEl = document.getElementById('features-tabs');
+      const contentEl = document.getElementById('features-content');
+
+      tabsEl.innerHTML = CPP_FEATURES.map((feat) => {
+        const isActive = feat.id === activeFeatureId;
+        return `
+          <button
+            type="button"
+            onclick="selectFeature('${feat.id}')"
+            class="flex items-center justify-center sm:justify-start gap-2 px-3 sm:px-4 py-3.5 text-xs sm:text-sm font-bold transition-all cursor-pointer border-b-2 ${
+              isActive
+                ? 'bg-white text-indigo-700 border-indigo-600'
+                : 'text-slate-600 border-transparent hover:bg-white/60 hover:text-slate-900'
+            }"
+          >
+            ${feat.icon}
+            <span class="truncate">${feat.title}</span>
+          </button>
+        `;
+      }).join('');
+
+      const active = CPP_FEATURES.find((f) => f.id === activeFeatureId) || CPP_FEATURES[0];
+      contentEl.innerHTML = `
+        <div class="space-y-3 animate-fadeSlideIn">
+          <h4 class="text-lg sm:text-xl font-extrabold text-slate-900">${active.headline}</h4>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">${active.description}</p>
+          <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100 text-xs sm:text-sm text-indigo-950 leading-relaxed">
+            ${active.example}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectFeature(id) {
+      activeFeatureId = id;
+      renderFeatures();
+    }
+
+    // -------------------------------------------------------
+    // 6. SECCIÓN 2: ANATOMÍA DEL CÓDIGO Y SIMULADOR
+    // -------------------------------------------------------
+    function getDisplayCodeForLine(lineObj) {
+      if (lineObj.lineNum === 4) {
+        return `    cout << "${customConsoleMessage}" << endl;`;
+      }
+      return lineObj.code;
+    }
+
+    function renderCodeEditor() {
+      const container = document.getElementById('code-editor-lines');
+
+      container.innerHTML = CODE_LINES.map((line) => {
+        const isSelected = line.lineNum === selectedLineNum;
+        const isBody = line.role === 'body';
+
+        let rowClasses = 'flex items-center gap-3 px-2.5 py-2 rounded-xl cursor-pointer transition-all border ';
+        if (isSelected) {
+          rowClasses += isBody
+            ? 'bg-amber-400/20 border-amber-400 text-amber-100'
+            : 'bg-sky-500/20 border-sky-400 text-white';
+        } else if (goldenRuleHighlight) {
+          rowClasses += isBody
+            ? 'bg-amber-400/10 border-amber-400/40 text-amber-100 hover:bg-amber-400/20'
+            : 'bg-slate-800/40 border-transparent text-slate-200 hover:bg-slate-800';
+        } else {
+          rowClasses += 'bg-transparent border-transparent text-slate-200 hover:bg-slate-800/70';
+        }
+
+        const numColor = isBody && goldenRuleHighlight ? 'text-amber-400 font-bold' : 'text-slate-500';
+        const tagHtml = goldenRuleHighlight
+          ? isBody
+            ? `<span class="ml-auto shrink-0 text-[10px] font-sans font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-full bg-amber-400 text-slate-950">Modificable</span>`
+            : `<span class="ml-auto shrink-0 text-[10px] font-sans font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30 hidden sm:inline">Plantilla</span>`
+          : '';
+
+        return `
+          <div
+            role="button"
+            tabindex="0"
+            onclick="selectCodeLine(${line.lineNum})"
+            onmouseenter="selectCodeLine(${line.lineNum})"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCodeLine(${line.lineNum});}"
+            class="${rowClasses}"
+          >
+            <span class="w-5 text-right select-none shrink-0 ${numColor}">${line.lineNum}</span>
+            <code class="whitespace-pre">${escapeHtml(getDisplayCodeForLine(line))}</code>
+            ${tagHtml}
+          </div>
+        `;
+      }).join('');
+
+      renderLineInspector();
+    }
+
+    function renderLineInspector() {
+      const panel = document.getElementById('line-inspector');
+      const line = CODE_LINES.find((l) => l.lineNum === selectedLineNum) || CODE_LINES[0];
+      const isBody = line.role === 'body';
+
+      const roleBadge = isBody
+        ? `<span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">Cuerpo modificable</span>`
+        : `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-900 border border-sky-200">Plantilla base</span>`;
+
+      panel.innerHTML = `
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-mono font-bold text-slate-500 uppercase">Línea ${line.lineNum} de 6</span>
+            ${roleBadge}
+          </div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${line.shortTitle}</h3>
+          <div class="rounded-xl bg-slate-900 text-slate-100 font-mono text-xs sm:text-sm px-3.5 py-2.5 overflow-x-auto code-scroll">
+            <code>${escapeHtml(getDisplayCodeForLine(line))}</code>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">${line.explanation}</p>
+        </div>
+      `;
+    }
+
+    function selectCodeLine(lineNum) {
+      selectedLineNum = lineNum;
+      renderCodeEditor();
+    }
+
+    function toggleGoldenRule() {
+      goldenRuleHighlight = !goldenRuleHighlight;
+      const label = document.getElementById('toggle-golden-label');
+      if (label) {
+        label.textContent = goldenRuleHighlight ? 'Regla de Oro: Activada' : 'Regla de Oro: Desactivada';
+      }
+      renderCodeEditor();
+    }
+
+    function runSimulatedConsole() {
+      const input = document.getElementById('custom-message-input');
+      const output = document.getElementById('console-output');
+      const status = document.getElementById('console-status');
+
+      const rawValue = input ? input.value.trim() : '';
+      customConsoleMessage = rawValue.length > 0 ? rawValue : '¡Hola, Mundo!';
+
+      selectedLineNum = 4;
+      renderCodeEditor();
+
+      if (status) {
+        status.textContent = 'Compilando...';
+        status.className = 'text-amber-400';
+      }
+
+      setTimeout(() => {
+        if (output) {
+          output.textContent = customConsoleMessage;
+        }
+        if (status) {
+          status.textContent = 'Ejecutado';
+          status.className = 'text-emerald-400';
+        }
+      }, 180);
+    }
+
+    function applyQuickPreset(text) {
+      const input = document.getElementById('custom-message-input');
+      if (input) {
+        input.value = text;
+      }
+      runSimulatedConsole();
+    }
+
+    // -------------------------------------------------------
+    // 7. SECCIÓN 3: EJERCICIO PRÁCTICO (ORDENA EL CÓDIGO)
+    // -------------------------------------------------------
+    function shuffleArray(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      // Evitar que aparezca ya ordenado del 1 al 6
+      const isAlreadySorted = copy.every((item, idx) => item.lineNum === idx + 1);
+      if (isAlreadySorted && copy.length > 1) {
+        [copy[0], copy[1]] = [copy[1], copy[0]];
+      }
+      return copy;
+    }
+
+    function initChallenge() {
+      challengeShuffled = shuffleArray(CODE_LINES);
+      challengePlaced = [];
+      challengeNextLine = 1;
+
+      const victoryBox = document.getElementById('challenge-victory');
+      if (victoryBox) {
+        victoryBox.classList.add('hidden');
+      }
+
+      updateChallengeFeedback(
+        'info',
+        '<strong>Turno de la línea 1:</strong> Selecciona del panel de bloques la línea que debe ir al inicio del programa.'
+      );
+      renderChallengeUI();
+    }
+
+    function updateChallengeFeedback(type, htmlMessage) {
+      const box = document.getElementById('challenge-feedback');
+      if (!box) return;
+
+      const styles = {
+        info: 'rounded-xl p-3.5 text-xs sm:text-sm font-medium bg-indigo-50 border border-indigo-200 text-indigo-900',
+        success: 'rounded-xl p-3.5 text-xs sm:text-sm font-medium bg-emerald-50 border border-emerald-300 text-emerald-900',
+        hint: 'rounded-xl p-3.5 text-xs sm:text-sm font-medium bg-amber-50 border border-amber-300 text-amber-950'
+      };
+
+      box.className = styles[type] || styles.info;
+      box.innerHTML = htmlMessage;
+    }
+
+    function renderChallengeUI() {
+      const slotsContainer = document.getElementById('challenge-slots');
+      const poolContainer = document.getElementById('challenge-pool');
+      const progressText = document.getElementById('challenge-progress-text');
+      const progressBar = document.getElementById('challenge-progress-bar');
+      const targetBadge = document.getElementById('slot-target-badge');
+
+      const completedCount = challengePlaced.length;
+      const percent = Math.round((completedCount / 6) * 100);
+
+      if (progressText) {
+        progressText.textContent = `${completedCount} / 6 líneas acomodadas`;
+      }
+      if (progressBar) {
+        progressBar.style.width = `${percent}%`;
+      }
+      if (targetBadge) {
+        targetBadge.textContent = completedCount >= 6 ? 'Completado' : `Buscando línea ${challengeNextLine}`;
+      }
+
+      // Renderizar los 6 espacios destino
+      slotsContainer.innerHTML = [1, 2, 3, 4, 5, 6].map((slotNum) => {
+        const placedItem = challengePlaced.find((item) => item.lineNum === slotNum);
+
+        if (placedItem) {
+          return `
+            <div class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/50 animate-popIn">
+              <span class="w-6 text-right text-emerald-400 font-bold shrink-0">${placedItem.lineNum}</span>
+              <code class="text-slate-100 whitespace-pre">${escapeHtml(placedItem.code)}</code>
+              <span class="ml-auto text-emerald-400 text-[11px] font-sans font-bold shrink-0">OK</span>
+            </div>
+          `;
+        }
+
+        const isCurrentTarget = slotNum === challengeNextLine;
+        return `
+          <div class="flex items-center gap-3 px-3 py-2.5 rounded-xl border border-dashed ${
+            isCurrentTarget
+              ? 'border-indigo-400 bg-indigo-500/10 text-indigo-300'
+              : 'border-slate-700 bg-slate-800/40 text-slate-500'
+          }">
+            <span class="w-6 text-right font-bold shrink-0">${slotNum}</span>
+            <span class="font-sans text-xs">${isCurrentTarget ? 'Esperando la línea correcta...' : 'Espacio vacío'}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Renderizar los bloques restantes por acomodar
+      const placedIds = new Set(challengePlaced.map((i) => i.lineNum));
+      const remaining = challengeShuffled.filter((item) => !placedIds.has(item.lineNum));
+
+      if (remaining.length === 0) {
+        poolContainer.innerHTML = `
+          <div class="text-center py-4 text-xs sm:text-sm font-semibold text-emerald-700 bg-emerald-50 rounded-xl border border-emerald-200">
+            Todas las líneas han sido colocadas en su lugar.
+          </div>
+        `;
+      } else {
+        poolContainer.innerHTML = remaining.map((item) => `
+          <button
+            id="pool-btn-${item.lineNum}"
+            type="button"
+            onclick="selectChallengeBlock(${item.lineNum})"
+            class="w-full text-left px-3.5 py-3 rounded-xl bg-slate-50 hover:bg-indigo-50 active:scale-[0.99] border border-slate-200 hover:border-indigo-400 font-mono text-xs sm:text-sm text-slate-800 transition-all cursor-pointer shadow-xs overflow-x-auto"
+          >
+            <code class="whitespace-pre">${escapeHtml(item.code)}</code>
+          </button>
+        `).join('');
+      }
+    }
+
+    function selectChallengeBlock(chosenLineNum) {
+      if (challengeNextLine > 6) return;
+
+      const expectedLine = CODE_LINES.find((l) => l.lineNum === challengeNextLine);
+
+      if (chosenLineNum === challengeNextLine) {
+        challengePlaced.push(expectedLine);
+        challengeNextLine += 1;
+
+        if (challengeNextLine > 6) {
+          updateChallengeFeedback(
+            'success',
+            `<strong>Programa completado:</strong> ${expectedLine.shortReminder} Has ordenado correctamente las 6 líneas.`
+          );
+          const victoryBox = document.getElementById('challenge-victory');
+          if (victoryBox) {
+            victoryBox.classList.remove('hidden');
+          }
+        } else {
+          updateChallengeFeedback(
+            'success',
+            `<strong>Correcto (Línea ${expectedLine.lineNum}):</strong> ${expectedLine.shortReminder} Ahora selecciona la <strong>línea ${challengeNextLine}</strong>.`
+          );
+        }
+        renderChallengeUI();
+      } else {
+        const btn = document.getElementById(`pool-btn-${chosenLineNum}`);
+        if (btn) {
+          btn.classList.remove('animate-shake', 'border-amber-400');
+          void btn.offsetWidth;
+          btn.classList.add('animate-shake', 'border-amber-400');
+        }
+        updateChallengeFeedback(
+          'hint',
+          `<strong>Pista para la línea ${challengeNextLine}:</strong> ${expectedLine.hint}`
+        );
+      }
+    }
+
+    // -------------------------------------------------------
+    // 8. INICIALIZACIÓN AL CARGAR LA PÁGINA
+    // -------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        renderGlossary();
+        renderFamousApps();
+        renderFeatures();
+        renderCodeEditor();
+        initChallenge();
+        switchSection(1);
+
+        const input = document.getElementById('custom-message-input');
+        if (input) {
+          input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              runSimulatedConsole();
+            }
+          });
+        }
+      } catch (err) {
+        console.error('Error al inicializar la aplicación:', err);
+      }
+    });
+  </script>
+</body>
+</html>
